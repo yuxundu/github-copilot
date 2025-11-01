@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="page-header">
+        <div class="wrapper header-layout">
+            <div class="header-content">
+                <h1>Task Manager</h1>
+                <p>Organize your day, keep track of progress, and stay focused.</p>
+            </div>
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+                Switch to dark mode
+            </button>
+        </div>
+    </header>
+    <main>
+        <section class="task-manager" aria-labelledby="task-manager-heading">
+            <div class="wrapper">
+                <h2 id="task-manager-heading">Your Tasks</h2>
+                <form id="task-form" class="task-form" novalidate>
+                    <div class="input-group">
+                        <label for="task-input" class="visually-hidden">Task description</label>
+                        <input id="task-input" name="task" type="text" autocomplete="off" placeholder="Add a new task" aria-describedby="task-help">
+                        <button type="submit" class="primary-button">Add Task</button>
+                    </div>
+                    <p id="task-help" class="form-help">Describe your task, then press Enter or Add Task.</p>
+                </form>
+                <div class="task-controls" role="toolbar" aria-label="Task filters">
+                    <button type="button" class="filter-button active" data-filter="all">All</button>
+                    <button type="button" class="filter-button" data-filter="pending">Pending</button>
+                    <button type="button" class="filter-button" data-filter="completed">Completed</button>
+                </div>
+                <div class="task-list-container" role="region" aria-live="polite" aria-label="Task list">
+                    <ul id="task-list" class="task-list" role="list"></ul>
+                    <p id="empty-state" class="empty-state" hidden>No tasks yet. Create your first task above.</p>
+                </div>
+                <div id="task-status" class="visually-hidden" role="status" aria-live="polite"></div>
+            </div>
+        </section>
+    </main>
+    <footer class="page-footer">
+        <div class="wrapper">
+            <p>&copy; <span id="current-year"></span> Task Manager. Stay productive.</p>
+        </div>
+    </footer>
+    <script src="script.js" defer></script>
+</body>
+</html>
